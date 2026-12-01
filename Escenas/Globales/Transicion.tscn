@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://chkm3smlp4n63"]
+
+[sub_resource type="GDScript" id="GDScript_55x6f"]
+script/source = "extends CanvasLayer
+
+@export var duracion_fade: float = 0.5
+@export var tiempo_espera: float = 0.2
+
+@onready var telon: ColorRect = $Telon
+var en_transicion: bool = false
+
+func cambiar_escena(ruta_escena: String) -> void:
+	if en_transicion:
+		return
+	en_transicion = true
+	
+	var tween := create_tween()
+	tween.tween_property(telon, \"modulate:a\", 1.0, duracion_fade)
+	await tween.finished
+	
+	#Hace que la transicion de una escena a otra sea mas suave :p
+	get_tree().change_scene_to_file(ruta_escena)
+	await get_tree().create_timer(tiempo_espera).timeout
+	
+	var tween_entrada := create_tween()
+	tween_entrada.tween_property(telon, \"modulate:a\", 0.0, duracion_fade)
+	await tween_entrada.finished
+	
+	en_transicion = false
+"
+
+[node name="Transicion" type="CanvasLayer" unique_id=457495782]
+layer = 100
+script = SubResource("GDScript_55x6f")
+
+[node name="Telon" type="ColorRect" parent="." unique_id=521535307]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

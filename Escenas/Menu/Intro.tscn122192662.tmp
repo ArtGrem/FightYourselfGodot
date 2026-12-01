@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://6q1nbky86uu4"]
+
+[ext_resource type="Texture2D" uid="uid://qwfo1otvxqk2" path="res://Assets/Menu/Intro/logo.png" id="1_0b4yb"]
+[ext_resource type="Script" uid="uid://di11kavkwajva" path="res://Escenas/Menu/intro.gd" id="1_1tyrw"]
+
+[node name="Intro" type="Node2D" unique_id=1899971543]
+script = ExtResource("1_1tyrw")
+escena_menu = "uid://xuq37e4dacic"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=407363643]
+
+[node name="FondoNegro" type="ColorRect" parent="CanvasLayer" unique_id=1640063089]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=200821552]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/CenterContainer" unique_id=192525885]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+texture_filter = 3
+custom_minimum_size = Vector2(600, 150)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_0b4yb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=317999148]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextoSaltar" type="Label" parent="CanvasLayer/MarginContainer" unique_id=357211517]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Saltar"
